@@ -19,34 +19,42 @@ public class Commands implements CommandExecutor, TabCompleter {
         String n = c.getName().toLowerCase();
         switch (n) {
             case "lobi" -> {
-                if (!(s instanceof Player p)) return true;
-                pl.go(p, "lobby");
+                if (s instanceof Player p) pl.go(p, "lobby");
             }
             case "oyunlar" -> { if (s instanceof Player p) pl.selector.open(p); }
             case "smp", "skyblock", "boxpvp", "towny", "practice" -> {
-                if (!(s instanceof Player p)) return true;
-                Modes.ALL.stream().filter(m -> m.id().equals(n)).findFirst().ifPresent(m -> pl.selector.go(p, m));
+                if (s instanceof Player p) Modes.ALL.stream().filter(m -> m.id().equals(n)).findFirst().ifPresent(m -> pl.selector.go(p, m));
+            }
+            case "depo" -> {
+                if (s instanceof Player p) pl.depots.open(p);
+                else say(s, "<red>Bu komut sadece oyuncular tarafindan kullanilabilir.");
+            }
+            case "sb" -> {
+                if (s instanceof Player p) {
+                    boolean enabled = pl.hud.toggleScoreboard(p);
+                    say(p, enabled ? "<green>Skor tablosu acildi." : "<yellow>Skor tablosu kapatildi.");
+                }
             }
             case "odul" -> { if (s instanceof Player p) pl.features.daily(p); }
             case "sc" -> {
                 if (!s.hasPermission("ryza.staffchat")) { say(s, "<red>Yetkin yok."); return true; }
-                if (a.length == 0) { say(s, "<gray>Kullanım: /sc <mesaj>"); return true; }
+                if (a.length == 0) { say(s, "<gray>Kullanim: /sc <mesaj>"); return true; }
                 pl.features.staff(s, String.join(" ", a));
             }
             case "bakim" -> {
                 if (!s.hasPermission("ryza.admin")) { say(s, "<red>Yetkin yok."); return true; }
-                if (a.length == 0) { say(s, "<gray>Kullanım: /bakim aç|kapat"); return true; }
-                boolean on = a[0].equalsIgnoreCase("aç") || a[0].equalsIgnoreCase("ac") || a[0].equalsIgnoreCase("on");
+                if (a.length == 0) { say(s, "<gray>Kullanim: /bakim ac|kapat"); return true; }
+                boolean on = a[0].equalsIgnoreCase("ac") || a[0].equalsIgnoreCase("aç") || a[0].equalsIgnoreCase("on");
                 pl.getConfig().set("maintenance.enabled", on);
                 pl.saveConfig();
-                say(s, on ? "<yellow>Bakım modu açıldı." : "<green>Bakım modu kapatıldı.");
+                say(s, on ? "<yellow>Bakim modu acildi." : "<green>Bakim modu kapatildi.");
                 if (on) for (Player p : pl.getServer().getOnlinePlayers()) {
-                    if (!p.hasPermission("ryza.bakim.bypass")) p.kick(Util.mm(pl.getConfig().getString("maintenance.kick-message", "<red>Bakımda")));
+                    if (!p.hasPermission("ryza.bakim.bypass")) p.kick(Util.mm(pl.getConfig().getString("maintenance.kick-message", "<red>Bakimda")));
                 }
             }
             case "build" -> {
                 if (!(s instanceof Player p) || !p.hasPermission("ryza.build")) { say(s, "<red>Yetkin yok."); return true; }
-                say(s, pl.toggleBuild(p) ? "<green>İnşaat modu açık." : "<yellow>İnşaat modu kapalı.");
+                say(s, pl.toggleBuild(p) ? "<green>Insaat modu acik." : "<yellow>Insaat modu kapali.");
             }
             case "ryza" -> {
                 if (!s.hasPermission("ryza.admin")) { say(s, "<red>Yetkin yok."); return true; }
@@ -61,7 +69,7 @@ public class Commands implements CommandExecutor, TabCompleter {
                     default -> say(s, "<gray>Online: <white>" + pl.getServer().getOnlinePlayers().size());
                 }
             }
-            default -> {}
+            default -> { }
         }
         return true;
     }
@@ -70,7 +78,7 @@ public class Commands implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender s, Command c, String l, String[] a) {
         if (a.length == 1) {
             if (c.getName().equalsIgnoreCase("ryza")) return List.of("reload", "lobiyikur", "bilgi");
-            if (c.getName().equalsIgnoreCase("bakim")) return List.of("aç", "kapat");
+            if (c.getName().equalsIgnoreCase("bakim")) return List.of("ac", "kapat");
         }
         return List.of();
     }
