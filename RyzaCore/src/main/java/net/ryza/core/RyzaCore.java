@@ -25,6 +25,8 @@ public class RyzaCore extends JavaPlugin {
     public LobbyWorld lobby;
     public Worlds worlds;
     public Depots depots;
+    public Ranks ranks;
+    public Kits kits;
     public final Set<UUID> builders = new HashSet<>();
 
     @Override
@@ -32,49 +34,42 @@ public class RyzaCore extends JavaPlugin {
         inst = this;
         saveDefaultConfig();
         data = new Data(this);
+        ranks = new Ranks(this);
+        kits = new Kits(this);
 
         selector = new Selector(this);
         getServer().getPluginManager().registerEvents(selector, this);
-
         features = new Features(this);
         features.start();
-
         hud = new Hud(this);
         getServer().getPluginManager().registerEvents(hud, this);
         hud.start();
-
         worlds = new Worlds(this);
         getServer().getPluginManager().registerEvents(worlds, this);
-
         depots = new Depots(this);
         getServer().getPluginManager().registerEvents(depots, this);
-
         lobby = new LobbyWorld(this);
         getServer().getPluginManager().registerEvents(lobby, this);
 
         Commands c = new Commands(this);
-        for (String n : List.of("lobi", "oyunlar", "smp", "skyblock", "boxpvp", "towny", "practice", "depo", "sb", "odul", "sc", "bakim", "build", "ryza")) {
+        for (String n : List.of("lobi", "oyunlar", "smp", "skyblock", "boxpvp", "towny", "practice", "depo", "sb", "odul", "sc", "bakim", "build", "ryza", "ryu", "rank", "kit")) {
             PluginCommand pc = getCommand(n);
             if (pc != null) { pc.setExecutor(c); pc.setTabCompleter(c); }
             else getLogger().severe("plugin.yml komutu eksik: " + n);
         }
 
         Bukkit.getScheduler().runTask(this, () -> { worlds.init(); lobby.init(); });
-        getLogger().info("RyzaCore aktif (tek sunucu modu).");
+        getLogger().info("RyzaXXL aktif: RyzaCore + ranks/permissions/chat/TAB integration + kits.");
     }
 
-    @Override
-    public void onDisable() {
+    @Override public void onDisable() {
         if (data != null) data.save();
+        if (ranks != null) ranks.shutdown();
     }
 
     public String modeOf(World w) {
         ConfigurationSection s = getConfig().getConfigurationSection("worlds");
-        if (s != null) {
-            for (String m : s.getKeys(false)) {
-                if (s.getStringList(m).contains(w.getName())) return m;
-            }
-        }
+        if (s != null) for (String m : s.getKeys(false)) if (s.getStringList(m).contains(w.getName())) return m;
         return "other";
     }
 
@@ -103,8 +98,6 @@ public class RyzaCore extends JavaPlugin {
             p.setGameMode(modeOf(p.getWorld()).equals("lobby") ? GameMode.ADVENTURE : GameMode.SURVIVAL);
             return false;
         }
-        builders.add(p.getUniqueId());
-        p.setGameMode(GameMode.CREATIVE);
-        return true;
+        builders.add(p.getUniqueId()); p.setGameMode(GameMode.CREATIVE); return true;
     }
 }
