@@ -1,0 +1,32 @@
+name: Build RyzaUltimate
+on:
+  push:
+    branches:
+      - feature/ryzaultimate-permissions-tab
+    paths:
+      - 'RyzaUltimate/**'
+      - '.github/workflows/ryzaultimate-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build plugin
+        working-directory: RyzaUltimate
+        run: mvn --batch-mode clean package
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: RyzaUltimate-JAR
+          path: RyzaUltimate/target/RyzaUltimate.jar
+          if-no-files-found: error
+          retention-days: 14
