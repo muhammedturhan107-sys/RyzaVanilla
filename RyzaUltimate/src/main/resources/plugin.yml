@@ -1,0 +1,22 @@
+name: RyzaUltimate
+version: 1.0.0
+main: net.ryza.ultimate.RyzaUltimate
+api-version: '1.21'
+author: RyzaVanilla
+description: RyzaVanilla built-in ranks, chat, TAB and kits
+commands:
+  ryu:
+    description: RyzaUltimate administration
+    aliases: [ryzaultimate]
+    permission: ryza.admin
+  rank:
+    description: View or manage player rank
+  kit:
+    description: Ryza kit command
+permissions:
+  ryza.admin:
+    default: op
+  ryza.rank:
+    default: op
+  ryza.kit.admin:
+    default: op
