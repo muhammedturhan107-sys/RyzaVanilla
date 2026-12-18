@@ -1,9 +1,9 @@
-name: RyzaCore
-version: 1.1.0
+name: RyzaXXL
+version: 1.0.0
 main: net.ryza.core.RyzaCore
 api-version: '1.21'
 author: RyzaVanilla
-description: RyzaVanilla core - mode-separated inventories, depots, TAB and scoreboard
+description: RyzaVanilla unified core, ranks, permissions, TAB, scoreboard and kits
 commands:
   lobi: {description: Lobiye don, aliases: [hub]}
   oyunlar: {description: Oyun secici, aliases: [menu, oyun]}
@@ -18,9 +18,14 @@ commands:
   sc: {description: Yetkili sohbeti}
   bakim: {description: Bakim modu}
   build: {description: Lobide insaat modu}
-  ryza: {description: Yonetim komutu}
+  ryza: {description: Ana yonetim komutu}
+  ryu: {description: RyzaXXL yonetim komutu, aliases: [ryzaxxl]}
+  rank: {description: Rutbe goruntule veya ata}
+  kit: {description: Kit menusu ve kit alma}
 permissions:
   ryza.admin: {default: op}
   ryza.build: {default: op}
   ryza.staffchat: {default: op}
   ryza.bakim.bypass: {default: op}
+  ryza.rank: {default: op}
+  ryza.kit.admin: {default: op}
