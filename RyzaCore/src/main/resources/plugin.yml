@@ -1,17 +1,19 @@
 name: RyzaCore
-version: 1.0.0
+version: 1.1.0
 main: net.ryza.core.RyzaCore
 api-version: '1.21'
 author: RyzaVanilla
-description: RyzaVanilla ortak cekirdek - lobi, secici, tab, scoreboard, BoxPvP, duyuru, bakim
+description: RyzaVanilla core - mode-separated inventories, depots, TAB and scoreboard
 commands:
   lobi: {description: Lobiye don, aliases: [hub]}
   oyunlar: {description: Oyun secici, aliases: [menu, oyun]}
-  smp: {description: SMP sunucusuna gec}
-  skyblock: {description: SkyBlock sunucusuna gec}
-  boxpvp: {description: BoxPvP sunucusuna gec}
-  towny: {description: Towny sunucusuna gec}
-  practice: {description: Practice sunucusuna gec}
+  smp: {description: SMP dunyasina gec}
+  skyblock: {description: SkyBlock dunyasina gec}
+  boxpvp: {description: BoxPvP dunyasina gec}
+  towny: {description: Towny dunyasina gec}
+  practice: {description: Practice dunyasina gec}
+  depo: {description: Bulundugun moda ozel depoyu ac}
+  sb: {description: Skor tablosunu ac veya kapat}
   odul: {description: Gunluk odul, aliases: [daily]}
   sc: {description: Yetkili sohbeti}
   bakim: {description: Bakim modu}
