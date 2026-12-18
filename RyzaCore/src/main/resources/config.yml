@@ -165,3 +165,49 @@ daily:
   cooldown-hours: 24
   commands:
     - "eco give %player% 500"
+
+
+# RyzaXXL dahili rütbe, sohbet ve izin sistemi
+ranks-settings:
+  chat-enabled: true
+  chat-format: "%prefix%<white>%player% <dark_gray>» <gray>%message%"
+ranks:
+  Owner:
+    weight: 100
+    prefix: "<dark_red><bold>OWNER</bold> <dark_gray>┃ "
+    permissions: ["*"]
+  Admin:
+    weight: 90
+    prefix: "<red><bold>ADMIN</bold> <dark_gray>┃ "
+    permissions: ["ryza.admin", "ryza.staffchat", "ryza.kit.admin", "ryza.build"]
+  Aac:
+    weight: 80
+    prefix: "<gold><bold>AAC</bold> <dark_gray>┃ "
+    permissions: ["ryza.staffchat"]
+  Yönetici:
+    weight: 70
+    prefix: "<yellow><bold>YÖNETİCİ</bold> <dark_gray>┃ "
+    permissions: ["ryza.staffchat", "ryza.kick"]
+  Mod:
+    weight: 60
+    prefix: "<blue><bold>MOD</bold> <dark_gray>┃ "
+    permissions: ["ryza.mute", "ryza.kick"]
+  Helper:
+    weight: 50
+    prefix: "<green><bold>HELPER</bold> <dark_gray>┃ "
+    permissions: ["ryza.help"]
+  Media:
+    weight: 40
+    prefix: "<light_purple><bold>MEDIA</bold> <dark_gray>┃ "
+    permissions: ["ryza.media"]
+  Oyuncu:
+    weight: 0
+    prefix: "<red><bold>OYUNCU</bold> <dark_gray>┃ "
+    permissions: []
+users: {}
+
+kits:
+  normal:
+    display-name: "<green>Normal Kit"
+    cooldown-seconds: 86400
+    items: ["STONE_SWORD:1", "STONE_PICKAXE:1", "BREAD:16", "COOKED_BEEF:8"]
