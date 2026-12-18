@@ -24,6 +24,7 @@ public class RyzaCore extends JavaPlugin {
     public Features features;
     public LobbyWorld lobby;
     public Worlds worlds;
+    public Depots depots;
     public final Set<UUID> builders = new HashSet<>();
 
     @Override
@@ -45,13 +46,17 @@ public class RyzaCore extends JavaPlugin {
         worlds = new Worlds(this);
         getServer().getPluginManager().registerEvents(worlds, this);
 
+        depots = new Depots(this);
+        getServer().getPluginManager().registerEvents(depots, this);
+
         lobby = new LobbyWorld(this);
         getServer().getPluginManager().registerEvents(lobby, this);
 
         Commands c = new Commands(this);
-        for (String n : List.of("lobi", "oyunlar", "smp", "skyblock", "boxpvp", "towny", "practice", "odul", "sc", "bakim", "build", "ryza")) {
+        for (String n : List.of("lobi", "oyunlar", "smp", "skyblock", "boxpvp", "towny", "practice", "depo", "sb", "odul", "sc", "bakim", "build", "ryza")) {
             PluginCommand pc = getCommand(n);
             if (pc != null) { pc.setExecutor(c); pc.setTabCompleter(c); }
+            else getLogger().severe("plugin.yml komutu eksik: " + n);
         }
 
         Bukkit.getScheduler().runTask(this, () -> { worlds.init(); lobby.init(); });
@@ -63,7 +68,6 @@ public class RyzaCore extends JavaPlugin {
         if (data != null) data.save();
     }
 
-    /** Dunyanin hangi moda ait oldugunu config'teki worlds listesinden bulur. */
     public String modeOf(World w) {
         ConfigurationSection s = getConfig().getConfigurationSection("worlds");
         if (s != null) {
@@ -86,13 +90,12 @@ public class RyzaCore extends JavaPlugin {
         return s;
     }
 
-    /** Oyuncuyu moda gonderir: once join-command, yoksa o modun dunyasina isinlar. */
     public void go(Player p, String mode) {
         String cmd = getConfig().getString("join-commands." + mode, "");
         if (!cmd.isEmpty()) { p.performCommand(cmd); return; }
         Location l = spawnOf(mode);
         if (l != null) p.teleport(l);
-        else p.sendMessage(Util.mm(getConfig().getString("prefix", "") + "<red>Bu dünya henüz hazır değil."));
+        else p.sendMessage(Util.mm(getConfig().getString("prefix", "") + "<red>Bu dunya henuz hazir degil."));
     }
 
     public boolean toggleBuild(Player p) {
