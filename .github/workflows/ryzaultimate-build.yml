@@ -1,10 +1,10 @@
-name: Build RyzaUltimate
+name: Build RyzaXXL
 on:
   push:
     branches:
       - feature/ryzaultimate-permissions-tab
     paths:
-      - 'RyzaUltimate/**'
+      - 'RyzaCore/**'
       - '.github/workflows/ryzaultimate-build.yml'
   workflow_dispatch:
 permissions:
@@ -20,13 +20,15 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Build plugin
-        working-directory: RyzaUltimate
+      - name: Build unified plugin
+        working-directory: RyzaCore
         run: mvn --batch-mode clean package
+      - name: Verify JAR
+        run: test -s RyzaCore/target/RyzaXXL.jar
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: RyzaUltimate-JAR
-          path: RyzaUltimate/target/RyzaUltimate.jar
+          name: RyzaXXL-JAR
+          path: RyzaCore/target/RyzaXXL.jar
           if-no-files-found: error
           retention-days: 14
