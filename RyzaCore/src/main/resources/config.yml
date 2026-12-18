@@ -1,0 +1,167 @@
+# RyzaCore ayarları (TEK SUNUCU)
+server-ip: "play.ryzavanilla.com"
+prefix: "<dark_gray>[<gradient:#ff4d6d:#ffb86b>Ryza</gradient><dark_gray>] <gray>"
+
+# Dünyaları RyzaCore kendisi oluşturur (smp, towny, boxpvp, practice, lobi). Skyblock dünyasını BentoBox oluşturur.
+create-worlds: true
+
+# Hangi dünya hangi moda ait? (envanter ayrımı, tab/scoreboard bunu kullanır; ilk isim ana dünyadır)
+worlds:
+  lobby: [lobi]
+  smp: [smp, smp_nether, smp_the_end]
+  skyblock: [bskyblock_world, bskyblock_world_nether, bskyblock_world_the_end]
+  boxpvp: [boxpvp]
+  towny: [towny, towny_nether, towny_the_end]
+  practice: [practice]
+
+# Moda girerken ışınlanma yerine komut çalıştırılacaksa (SkyBlock: adaya git)
+join-commands:
+  skyblock: "island"
+
+# Bu modlarda blok kırma/koyma kapalı (/build ile yetkili açabilir)
+protected-modes: [boxpvp, practice]
+
+# Her modun KENDİ tab listesi + scoreboard'u (oyuncunun bulunduğu dünyaya göre değişir)
+display:
+  lobby:
+    title: "<yellow><bold>RYZAVANILLA</bold>"
+    tab-header:
+      - ""
+      - "<yellow><bold>RYZAVANILLA</bold> <dark_gray>» <yellow>LOBİ"
+      - "<gray>Hoş geldin, <white>%player%"
+      - ""
+    tab-footer:
+      - ""
+      - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
+      - "<yellow>%ip%"
+      - ""
+    lines:
+      - ""
+      - "<gray>Oyuncu: <white>%player%"
+      - "<gray>Ping: <white>%ping%ms"
+      - "<gray>Online: <white>%online%"
+      - ""
+      - "<yellow>%ip%"
+  smp:
+    title: "<green><bold>RYZAVANILLA</bold>"
+    tab-header:
+      - ""
+      - "<green><bold>RYZAVANILLA</bold> <dark_gray>» <green>SMP"
+      - "<gray>Hoş geldin, <white>%player%"
+      - ""
+    tab-footer:
+      - ""
+      - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
+      - "<yellow>%ip%"
+      - ""
+    lines:
+      - ""
+      - "<gray>Oyuncu: <white>%player%"
+      - "<gray>Ping: <white>%ping%ms"
+      - "<gray>Dünya: <white>%world%"
+      - ""
+      - "<yellow>%ip%"
+  skyblock:
+    title: "<aqua><bold>RYZAVANILLA</bold>"
+    tab-header:
+      - ""
+      - "<aqua><bold>RYZAVANILLA</bold> <dark_gray>» <aqua>SkyBlock"
+      - "<gray>Hoş geldin, <white>%player%"
+      - ""
+    tab-footer:
+      - ""
+      - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
+      - "<yellow>%ip%"
+      - ""
+    lines:
+      - ""
+      - "<gray>Oyuncu: <white>%player%"
+      - "<gray>Ping: <white>%ping%ms"
+      - "<gray>Dünya: <white>%world%"
+      - ""
+      - "<yellow>%ip%"
+  boxpvp:
+    title: "<red><bold>RYZAVANILLA</bold>"
+    tab-header:
+      - ""
+      - "<red><bold>RYZAVANILLA</bold> <dark_gray>» <red>BoxPvP"
+      - "<gray>Hoş geldin, <white>%player%"
+      - ""
+    tab-footer:
+      - ""
+      - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
+      - "<yellow>%ip%"
+      - ""
+    lines:
+      - ""
+      - "<gray>Oyuncu: <white>%player%"
+      - "<gray>Ping: <white>%ping%ms"
+      - "<gray>Öldürme: <white>%kills%"
+      - "<gray>Ölüm: <white>%deaths%"
+      - "<gray>Seri: <white>%streak%"
+      - ""
+      - "<yellow>%ip%"
+  towny:
+    title: "<gold><bold>RYZAVANILLA</bold>"
+    tab-header:
+      - ""
+      - "<gold><bold>RYZAVANILLA</bold> <dark_gray>» <gold>Towny"
+      - "<gray>Hoş geldin, <white>%player%"
+      - ""
+    tab-footer:
+      - ""
+      - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
+      - "<yellow>%ip%"
+      - ""
+    lines:
+      - ""
+      - "<gray>Oyuncu: <white>%player%"
+      - "<gray>Ping: <white>%ping%ms"
+      - "<gray>Dünya: <white>%world%"
+      - ""
+      - "<yellow>%ip%"
+  practice:
+    title: "<light_purple><bold>RYZAVANILLA</bold>"
+    tab-header:
+      - ""
+      - "<light_purple><bold>RYZAVANILLA</bold> <dark_gray>» <light_purple>Practice"
+      - "<gray>Hoş geldin, <white>%player%"
+      - ""
+    tab-footer:
+      - ""
+      - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
+      - "<yellow>%ip%"
+      - ""
+    lines:
+      - ""
+      - "<gray>Oyuncu: <white>%player%"
+      - "<gray>Ping: <white>%ping%ms"
+      - "<gray>Online: <white>%online%"
+      - ""
+      - "<yellow>%ip%"
+
+boxpvp:
+  keep-inventory: true
+  streak-broadcast-every: 5
+  kill-reward-commands:        # EssentialsX ekonomi
+    - "eco give %player% 50"
+  streak-reward-commands:
+    - "eco give %player% 250"
+
+announcer:
+  enabled: true
+  interval-seconds: 180
+  messages:
+    - "<white>Discord'umuza katıl ve etkinlikleri kaçırma!"
+    - "<white>Oyunlar arası geçiş için <yellow>/lobi <white>yaz."
+    - "<white>Günlük ödülünü almayı unutma: <yellow>/odul"
+    - "<white>Sunucu IP: <yellow>%ip%"
+
+maintenance:
+  enabled: false
+  kick-message: "<red>RyzaVanilla bakımda! <gray>Daha sonra tekrar dene."
+
+daily:
+  cooldown-hours: 24
+  commands:
+    - "eco give %player% 500"

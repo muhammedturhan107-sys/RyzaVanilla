@@ -1,0 +1,24 @@
+name: RyzaCore
+version: 1.0.0
+main: net.ryza.core.RyzaCore
+api-version: '1.21'
+author: RyzaVanilla
+description: RyzaVanilla ortak cekirdek - lobi, secici, tab, scoreboard, BoxPvP, duyuru, bakim
+commands:
+  lobi: {description: Lobiye don, aliases: [hub]}
+  oyunlar: {description: Oyun secici, aliases: [menu, oyun]}
+  smp: {description: SMP sunucusuna gec}
+  skyblock: {description: SkyBlock sunucusuna gec}
+  boxpvp: {description: BoxPvP sunucusuna gec}
+  towny: {description: Towny sunucusuna gec}
+  practice: {description: Practice sunucusuna gec}
+  odul: {description: Gunluk odul, aliases: [daily]}
+  sc: {description: Yetkili sohbeti}
+  bakim: {description: Bakim modu}
+  build: {description: Lobide insaat modu}
+  ryza: {description: Yonetim komutu}
+permissions:
+  ryza.admin: {default: op}
+  ryza.build: {default: op}
+  ryza.staffchat: {default: op}
+  ryza.bakim.bypass: {default: op}
