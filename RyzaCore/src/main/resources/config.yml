@@ -33,7 +33,7 @@ display:
     tab-footer:
       - ""
       - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
-      - "<yellow>%ip%"
+      - "<green>%ip%"
       - ""
     lines:
       - ""
@@ -41,7 +41,7 @@ display:
       - "<gray>Ping: <white>%ping%ms"
       - "<gray>Online: <white>%online%"
       - ""
-      - "<yellow>%ip%"
+      - "<green>%ip%"
   smp:
     title: "<green><bold>RYZAVANILLA</bold>"
     tab-header:
@@ -52,7 +52,7 @@ display:
     tab-footer:
       - ""
       - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
-      - "<yellow>%ip%"
+      - "<green>%ip%"
       - ""
     lines:
       - ""
@@ -60,7 +60,7 @@ display:
       - "<gray>Ping: <white>%ping%ms"
       - "<gray>Dünya: <white>%world%"
       - ""
-      - "<yellow>%ip%"
+      - "<green>%ip%"
   skyblock:
     title: "<aqua><bold>RYZAVANILLA</bold>"
     tab-header:
@@ -71,7 +71,7 @@ display:
     tab-footer:
       - ""
       - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
-      - "<yellow>%ip%"
+      - "<green>%ip%"
       - ""
     lines:
       - ""
@@ -79,7 +79,7 @@ display:
       - "<gray>Ping: <white>%ping%ms"
       - "<gray>Dünya: <white>%world%"
       - ""
-      - "<yellow>%ip%"
+      - "<green>%ip%"
   boxpvp:
     title: "<red><bold>RYZAVANILLA</bold>"
     tab-header:
@@ -90,7 +90,7 @@ display:
     tab-footer:
       - ""
       - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
-      - "<yellow>%ip%"
+      - "<green>%ip%"
       - ""
     lines:
       - ""
@@ -100,7 +100,7 @@ display:
       - "<gray>Ölüm: <white>%deaths%"
       - "<gray>Seri: <white>%streak%"
       - ""
-      - "<yellow>%ip%"
+      - "<green>%ip%"
   towny:
     title: "<gold><bold>RYZAVANILLA</bold>"
     tab-header:
@@ -111,7 +111,7 @@ display:
     tab-footer:
       - ""
       - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
-      - "<yellow>%ip%"
+      - "<green>%ip%"
       - ""
     lines:
       - ""
@@ -119,7 +119,7 @@ display:
       - "<gray>Ping: <white>%ping%ms"
       - "<gray>Dünya: <white>%world%"
       - ""
-      - "<yellow>%ip%"
+      - "<green>%ip%"
   practice:
     title: "<light_purple><bold>RYZAVANILLA</bold>"
     tab-header:
@@ -130,7 +130,7 @@ display:
     tab-footer:
       - ""
       - "<gray>Online: <white>%online% <dark_gray>| <gray>Ping: <white>%ping%ms"
-      - "<yellow>%ip%"
+      - "<green>%ip%"
       - ""
     lines:
       - ""
@@ -138,7 +138,7 @@ display:
       - "<gray>Ping: <white>%ping%ms"
       - "<gray>Online: <white>%online%"
       - ""
-      - "<yellow>%ip%"
+      - "<green>%ip%"
 
 boxpvp:
   keep-inventory: true
@@ -155,7 +155,7 @@ announcer:
     - "<white>Discord'umuza katıl ve etkinlikleri kaçırma!"
     - "<white>Oyunlar arası geçiş için <yellow>/lobi <white>yaz."
     - "<white>Günlük ödülünü almayı unutma: <yellow>/odul"
-    - "<white>Sunucu IP: <yellow>%ip%"
+    - "<white>Sunucu IP: <green>%ip%"
 
 maintenance:
   enabled: false
